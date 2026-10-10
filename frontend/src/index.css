@@ -1,0 +1,98 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3%;
+    --foreground: 220 14% 96%;
+    --card: 240 10% 6%;
+    --card-foreground: 220 14% 96%;
+    --popover: 240 10% 5%;
+    --popover-foreground: 220 14% 96%;
+    --primary: 0 72% 51%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 6% 12%;
+    --secondary-foreground: 220 14% 96%;
+    --muted: 240 6% 12%;
+    --muted-foreground: 220 9% 60%;
+    --accent: 240 6% 14%;
+    --accent-foreground: 220 14% 96%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 14%;
+    --input: 240 6% 14%;
+    --ring: 0 72% 51%;
+    --radius: 0.75rem;
+  }
+  html, body { background: #070709; color: #e5e7eb; }
+  body { font-family: "Barlow", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(220, 38, 38, 0.45); color: #fff; }
+}
+
+@layer components {
+  .font-heading { font-family: "Barlow Condensed", sans-serif; }
+  .font-mono { font-family: "JetBrains Mono", monospace; }
+  .glass { background: rgba(10, 10, 14, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  .glass-strong { background: rgba(9, 9, 12, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+  .btn-primary { @apply inline-flex items-center gap-2 rounded-full bg-red-700 px-5 py-3 text-sm font-medium tracking-wide text-white; transition: background-color .25s, transform .25s, box-shadow .25s; box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+  .btn-primary:hover { background: #dc2626; transform: translateY(-1px); box-shadow: 0 10px 30px -10px rgba(220,38,38,.6); }
+  .btn-ghost { @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-3 text-sm text-gray-200; transition: background-color .25s, border-color .25s, transform .25s; }
+  .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.3); transform: translateY(-1px); }
+  .ctrl-btn { @apply inline-flex h-9 w-9 items-center justify-center rounded-full text-gray-300; transition: background-color .2s, color .2s, transform .2s; }
+  .ctrl-btn:hover:not(:disabled) { background: rgba(255,255,255,0.1); color: #fff; }
+  .ctrl-btn:active:not(:disabled) { transform: scale(0.94); }
+  .ctrl-btn:disabled { opacity: .35; cursor: not-allowed; }
+  .nav-link { @apply text-xs uppercase tracking-[0.2em] text-gray-400; transition: color .2s; }
+  .nav-link:hover { color: #f3f4f6; }
+  .eyebrow { @apply mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-red-500/90; }
+  .section-title { @apply font-heading text-3xl uppercase tracking-wide text-gray-100 sm:text-4xl; }
+  .theatre-card { transition: border-color .4s, transform .4s, box-shadow .4s; }
+  .theatre-card:hover { border-color: rgba(220,38,38,.45); transform: translateY(-3px); box-shadow: 0 30px 60px -30px rgba(220,38,38,.35); }
+  .seat-marker { cursor: pointer; transition: opacity .15s; }
+  .seat-marker:hover { opacity: 1; stroke: #fff; stroke-width: 0.05; }
+  .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+  .thin-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); border-radius: 3px; }
+}
+
+.seek-input, .vol-input { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+.seek-input { opacity: 0; height: 20px; }
+.seek-input:disabled { cursor: not-allowed; }
+.vol-input { height: 18px; }
+.vol-input::-webkit-slider-runnable-track { height: 3px; background: rgba(255,255,255,.18); border-radius: 2px; }
+.vol-input::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -5px; height: 13px; width: 13px; border-radius: 50%; background: #f3f4f6; box-shadow: 0 0 0 3px rgba(220,38,38,.35); }
+.vol-input::-moz-range-track { height: 3px; background: rgba(255,255,255,.18); }
+.vol-input::-moz-range-thumb { height: 13px; width: 13px; border: 0; border-radius: 50%; background: #f3f4f6; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.animate-fade-up { animation: fade-up .8s cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) { .animate-fade-up { animation: none; } }
+
+/* ============================================================
+   Interactive Cinema "Lights Off / Lights On" Theater Mode
+   ============================================================ */
+.theater-backdrop-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-color: transparent;
+  transition: background-color 0.4s ease-in-out;
+  z-index: 25;
+}
+
+body.theater-lights-off .theater-backdrop-overlay {
+  background-color: rgba(5, 5, 5, 0.90);
+}
+
+/* Dim non-essential surrounding UI panels slightly in lights off mode */
+body.theater-lights-off [data-testid="top-bar"] {
+  opacity: 0.45;
+  transition: opacity 0.4s ease-in-out;
+}
+
+body.theater-lights-off [data-testid="top-bar"]:hover {
+  opacity: 1;
+}
