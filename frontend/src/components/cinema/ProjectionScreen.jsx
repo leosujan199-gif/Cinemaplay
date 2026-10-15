@@ -8,7 +8,6 @@ import { idleScreenTexture } from "@/lib/textures";
 import { BRAND } from "@/lib/brand";
 import { EmbedSurface } from "./EmbedSurface";
 import { movieColorReaction } from "@/lib/movie-color-reaction";
-import { ProjectorBoothBeam } from "./ProjectorBoothBeam";
 
 /**
  * Dynamic dark velvet aspect-ratio masking curtains that frame the active movie picture.
@@ -61,12 +60,14 @@ export function ProjectionScreen({ theatre, shadows, shadowMap }) {
   const screenConfig = useCinema((st) => st.screenConfig || {});
   const immersion = useCinema((st) => st.immersion || {});
 
-  // Screen scale & position customizations
+  // Screen scale & position customizations (horizontal & vertical)
   const scale = screenConfig.scale || 1.0;
+  const scaleY = screenConfig.scaleY || 1.0;
   const screenZ = screenConfig.distance || 0.0;
+  const screenY = screenConfig.verticalOffset || 0.0;
   const effWidth = baseScreen.width * scale;
-  const effHeight = baseScreen.height * scale;
-  const cy = baseScreen.bottom + effHeight / 2;
+  const effHeight = baseScreen.height * scale * scaleY;
+  const cy = baseScreen.bottom + effHeight / 2 + screenY;
 
   const embedded = source?.kind === "youtube" || source?.kind === "vimeo";
   const hasVideo = (source?.kind === "file" || source?.kind === "direct") && vw > 0;
@@ -217,16 +218,6 @@ export function ProjectionScreen({ theatre, shadows, shadowMap }) {
         picWidth={pw}
         picHeight={ph}
       />
-
-      {/* Projector Booth Light Beam */}
-      {immersion.projectorBeam !== false && (
-        <ProjectorBoothBeam
-          theatre={theatre}
-          screenWidth={effWidth}
-          screenHeight={effHeight}
-          screenZ={screenZ}
-        />
-      )}
 
       {/* Front Seats Illumination */}
       <primitive object={frontSeatsTarget} position={[0, -cy + 0.8, theatre.seating.firstZ + 0.5]} />

@@ -48,6 +48,8 @@ export const useCinema = create(() => ({
   },
   screenConfig: {
     scale: 1.0,
+    scaleY: 1.0,
+    verticalOffset: 0.0,
     distance: 0.0,
     curvature: 0.0,
     aspectMask: "auto", // "auto", "16:9", "1.85:1", "2.39:1"

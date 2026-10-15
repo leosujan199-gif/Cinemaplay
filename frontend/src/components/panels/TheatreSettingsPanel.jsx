@@ -160,11 +160,29 @@ export function TheatreSettingsPanel() {
           <Maximize className="h-3 w-3" /> Screen & Masking
         </p>
 
-        <Row label="Screen scale" hint="Scale screen size from standard to giant IMAX format">
+        <Row label="Screen scale" hint="Overall proportional screen size">
           <div className="flex items-center gap-2">
             <Range id="screen-scale-slider" label="Screen scale" value={screenConfig.scale || 1.0} min={0.8} max={1.5} step={0.05}
               onChange={(v) => patch("screenConfig", { scale: v })} />
             <span className="w-8 font-mono text-xs text-gray-400">{Math.round((screenConfig.scale || 1.0) * 100)}%</span>
+          </div>
+        </Row>
+
+        <Row label="Vertical scale (Height)" hint="Stretch or compress vertical screen height independently">
+          <div className="flex items-center gap-2">
+            <Range id="screen-scale-y-slider" label="Vertical scale" value={screenConfig.scaleY || 1.0} min={0.6} max={1.6} step={0.05}
+              onChange={(v) => patch("screenConfig", { scaleY: v })} />
+            <span className="w-8 font-mono text-xs text-gray-400">{Math.round((screenConfig.scaleY || 1.0) * 100)}%</span>
+          </div>
+        </Row>
+
+        <Row label="Vertical height (Y-position)" hint="Move screen position up or down vertically on the auditorium wall">
+          <div className="flex items-center gap-2">
+            <Range id="screen-vertical-offset-slider" label="Vertical height" value={screenConfig.verticalOffset || 0} min={-1.5} max={2.5} step={0.05}
+              onChange={(v) => patch("screenConfig", { verticalOffset: v })} />
+            <span className="w-12 font-mono text-xs text-gray-400">
+              {(screenConfig.verticalOffset || 0) > 0 ? `+${(screenConfig.verticalOffset || 0).toFixed(2)}` : (screenConfig.verticalOffset || 0).toFixed(2)} m
+            </span>
           </div>
         </Row>
 
@@ -187,9 +205,14 @@ export function TheatreSettingsPanel() {
             onChange={(v) => patch("screenConfig", { curvature: v })} />
         </Row>
 
-        <Row label="Screen Z-distance">
-          <Range id="screen-distance-slider" label="Screen distance" value={screenConfig.distance || 0} min={-2.0} max={2.0} step={0.1}
-            onChange={(v) => patch("screenConfig", { distance: v })} />
+        <Row label="Screen Z-distance" hint="Move screen closer or further from the seating rows">
+          <div className="flex items-center gap-2">
+            <Range id="screen-distance-slider" label="Screen distance" value={screenConfig.distance || 0} min={-2.0} max={2.0} step={0.1}
+              onChange={(v) => patch("screenConfig", { distance: v })} />
+            <span className="w-12 font-mono text-xs text-gray-400">
+              {(screenConfig.distance || 0) > 0 ? `+${(screenConfig.distance || 0).toFixed(1)}` : (screenConfig.distance || 0).toFixed(1)} m
+            </span>
+          </div>
         </Row>
       </div>
 
@@ -279,11 +302,6 @@ export function TheatreSettingsPanel() {
         <p className="pb-1 font-mono text-[10px] uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
           <Sparkles className="h-3 w-3" /> Immersion & Sensory
         </p>
-
-        <Row label="Projector booth light beam" hint="Translucent volumetric dust beam tinted by the movie scene">
-          <Toggle id="projector-beam-toggle" checked={immersion.projectorBeam !== false}
-            onChange={(v) => patch("immersion", { projectorBeam: v })} />
-        </Row>
 
         <Row label="Subwoofer bass vibration" hint="Camera vibrates subtly during heavy movie bass drops & explosions">
           <div className="flex items-center gap-2">
