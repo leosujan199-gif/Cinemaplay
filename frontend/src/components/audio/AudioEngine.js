@@ -635,12 +635,34 @@ class AudioEngine {
     n.fx = new GainNode(ctx, { gain: 0.5 });
     n.fx.connect(n.bus);
 
+    // 9. Subwoofer Bass Shake Analyser (20Hz - 80Hz low-frequency detection)
+    n.bassAnalyser = ctx.createAnalyser();
+    n.bassAnalyser.fftSize = 256;
+    n.bassAnalyser.smoothingTimeConstant = 0.75;
+    n.movie.connect(n.bassAnalyser);
+    this.bassDataArray = new Uint8Array(n.bassAnalyser.frequencyBinCount);
+
     this.noise = noiseBuffer(ctx, 2);
     this.brown = noiseBuffer(ctx, 4, true);
 
     ctx.onstatechange = () => this.connectSource();
     this.connectSource();
     return ctx;
+  }
+
+  getBassEnergy() {
+    if (!this.n?.bassAnalyser || !this.bassDataArray) return 0;
+    try {
+      this.n.bassAnalyser.getByteFrequencyData(this.bassDataArray);
+      // Sample bins 1 to 5 (corresponds to approx 20Hz - 80Hz at 44.1/48kHz sample rate)
+      let sum = 0;
+      for (let i = 1; i <= 5; i++) {
+        sum += this.bassDataArray[i];
+      }
+      return sum / (5 * 255);
+    } catch {
+      return 0;
+    }
   }
 
   // Connects the single persistent HTML video element into Web Audio

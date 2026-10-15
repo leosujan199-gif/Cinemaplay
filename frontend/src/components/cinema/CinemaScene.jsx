@@ -17,6 +17,9 @@ import { Effects4DX } from "./Effects4DX";
 import { CinemaCamera } from "./CinemaCamera";
 import { AudienceMembers } from "./AudienceMembers";
 import { PaperConfettiCelebration } from "./PaperConfettiCelebration";
+import { CharacterAvatar } from "./CharacterAvatar";
+import { SeatHighlightRing } from "./InteractiveSeatPrompt";
+import { useCharacterController } from "@/hooks/useCharacterController";
 
 export const rendererInfo = { geometries: 0, textures: 0, programs: 0, calls: 0 };
 
@@ -47,6 +50,10 @@ function ShadowRefresh({ deps }) {
 function TheatreEnvironment({ theatre, quality, mode }) {
   const seats = getSeats(theatre.id);
   const seat = useCinema((s) => selectedSeatFor(s, theatre.id));
+
+  // Initialize character navigation & collision controller for the theater
+  useCharacterController(theatre);
+
   return (
     <group>
       <RoomShell theatre={theatre} />
@@ -58,6 +65,8 @@ function TheatreEnvironment({ theatre, quality, mode }) {
       <SpeakerSystem theatre={theatre} />
       <TheatreLighting theatre={theatre} />
       {theatre.effects && <Effects4DX theatre={theatre} quality={quality} />}
+      <CharacterAvatar />
+      <SeatHighlightRing />
     </group>
   );
 }

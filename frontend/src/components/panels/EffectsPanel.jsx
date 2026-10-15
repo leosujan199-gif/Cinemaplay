@@ -55,6 +55,10 @@ export function EffectsPanel() {
 
 export function HelpPanel() {
   const keys = [
+    ["W / A / S / D", "Walk around auditorium"],
+    ["Shift + WASD", "Sprint / Walk faster"],
+    ["E", "Stand up / Sit down in nearest seat"],
+    ["V", "Toggle 1st / 3rd person walk view"],
     ["Space / K", "Play · pause"],
     ["C", "Crowd celebration & confetti"],
     ["← / →", "Seek 5 s (Shift: 30 s)"],
@@ -62,12 +66,12 @@ export function HelpPanel() {
     ["M", "Mute"],
     ["L", "Lights off · on"],
     ["F", "Fullscreen"],
-    ["S", "Seat panel"],
+    ["S", "Seat map picker"],
     ["R", "Return to seat"],
     ["O", "Overview camera"],
     ["?", "This help"],
     ["Esc", "Close panel · exit fullscreen"],
-    ["Drag", "Look around from your seat"]
+    ["Drag", "Look around from your seat / while walking"],
   ];
   return (
     <ul data-testid="shortcuts-list" className="space-y-2">

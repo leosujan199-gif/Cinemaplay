@@ -85,19 +85,40 @@ function SeatLayer({ geometry, material, seats, colors, shadows }) {
 // Three instanced draw calls for the whole auditorium: upholstery, shell/plastic, metal.
 export function CinemaSeats({ theatre, seats, segments, shadows, highlightId }) {
   const geo = useMemo(() => buildSeatGeometry(theatre.seating.type, segments), [theatre.seating.type, segments]);
+  const nearSeat = useCinema((s) => s.nearSeat);
   const mats = useMemo(() => {
     const m = theatre.materials;
     return {
-      up: new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: m.upRough, metalness: 0 }),
-      shell: new THREE.MeshStandardMaterial({ color: m.plastic, roughness: 0.55, metalness: 0.05 }),
-      metal: new THREE.MeshStandardMaterial({ color: m.metal, roughness: 0.35, metalness: 0.85 }),
+      // Velvet upholstery with subtle specular sheen to reflect screen bounce light
+      up: new THREE.MeshStandardMaterial({
+        color: "#ffffff",
+        roughness: Math.min(0.68, m.upRough || 0.65),
+        metalness: 0.08,
+      }),
+      // Armrest & shell composite with polished specular properties
+      shell: new THREE.MeshStandardMaterial({
+        color: m.plastic,
+        roughness: 0.38,
+        metalness: 0.16,
+      }),
+      // Chair base and framework metal
+      metal: new THREE.MeshStandardMaterial({
+        color: m.metal,
+        roughness: 0.25,
+        metalness: 0.9,
+      }),
     };
   }, [theatre]);
   const colors = useMemo(() => {
     const base = new THREE.Color(theatre.materials.upholstery);
     const hi = new THREE.Color("#e3343c");
-    return seats.map((s) => (s.id === highlightId ? hi : base));
-  }, [seats, theatre, highlightId]);
+    const near = new THREE.Color("#f59e0b");
+    return seats.map((s) => {
+      if (s.id === highlightId) return hi;
+      if (s.id === nearSeat?.id) return near;
+      return base;
+    });
+  }, [seats, theatre, highlightId, nearSeat?.id]);
   useEffect(() => () => {
     Object.values(geo).forEach((g) => g.dispose());
   }, [geo]);
