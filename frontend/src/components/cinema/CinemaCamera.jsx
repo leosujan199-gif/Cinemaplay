@@ -132,7 +132,9 @@ export function CinemaCamera({ theatre, seat, mode, listen }) {
     } else {
       // Seated Mode (Default Cinema Viewing Mode)
       const eyeH = camCfg.eyeHeight || 0;
-      const eye = new THREE.Vector3(seat.eye[0], seat.eye[1] + eyeH, seat.eye[2]);
+      const defaultEye = [0, 1.2, 6];
+      const eyeCoords = (seat && seat.eye) ? seat.eye : defaultEye;
+      const eye = new THREE.Vector3(eyeCoords[0], eyeCoords[1] + eyeH, eyeCoords[2]);
       let target = eye;
 
       if (mode === "hero") {
@@ -173,8 +175,8 @@ export function CinemaCamera({ theatre, seat, mode, listen }) {
       const pitchFineTune = (camCfg.pitch || 0) * (Math.PI / 180);
       const yawFineTune = (camCfg.yaw || 0) * (Math.PI / 180);
 
-      const yaw = yaw0 - look.current.yaw + yawFineTune;
-      const pitch = THREE.MathUtils.clamp(pitch0 + look.current.pitch + pitchFineTune, -0.9, 1.0);
+      const yaw = yaw0 - (seated ? look.current.yaw : 0) + (seated ? yawFineTune : 0);
+      const pitch = THREE.MathUtils.clamp(pitch0 + (seated ? look.current.pitch : 0) + (seated ? pitchFineTune : 0), -0.9, 1.0);
       const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
 
       lookPt.current.lerp(camera.position.clone().add(dir.multiplyScalar(10)), k * 1.5);

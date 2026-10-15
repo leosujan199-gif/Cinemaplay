@@ -172,16 +172,17 @@ export function useCharacterController(theatre) {
     // Smooth step climbing
     pos.current.y = THREE.MathUtils.damp(pos.current.y, targetFloorY, 8.0, dt);
 
-    // Sync character state to store
-    setCinema((prev) => ({
-      character: {
-        position: [pos.current.x, pos.current.y, pos.current.z],
-        yaw: rot.current.yaw,
-        pitch: rot.current.pitch,
-        moving,
-        running: k.sprint && moving,
-      },
-    }));
+    // Sync character state directly without thrashing React re-renders
+    const char = s.character || {};
+    char.position = [pos.current.x, pos.current.y, pos.current.z];
+    char.yaw = rot.current.yaw;
+    char.pitch = rot.current.pitch;
+    const isRunning = k.sprint && moving;
+    if (char.moving !== moving || char.running !== isRunning) {
+      char.moving = moving;
+      char.running = isRunning;
+      setCinema({ character: { ...char } });
+    }
 
     // Detect Nearest Seat for In-World Interactive Prompt
     const seats = seatsCache.current || getSeats(theatre.id);

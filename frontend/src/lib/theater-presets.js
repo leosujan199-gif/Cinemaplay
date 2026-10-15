@@ -4,6 +4,15 @@ import { toast } from "sonner";
 
 const LOCAL_STORAGE_KEY = "cinemaplay.presets.v2";
 
+function timeoutSignal(ms) {
+  if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+    return AbortSignal.timeout(ms);
+  }
+  const controller = new AbortController();
+  setTimeout(() => controller.abort(), ms);
+  return controller.signal;
+}
+
 export const DEFAULT_PRESETS = [
   {
     id: "preset-center-imax",
@@ -40,7 +49,7 @@ export const DEFAULT_PRESETS = [
 export async function fetchPresets() {
   let serverPresets = [];
   try {
-    const res = await fetch("/api/presets", { signal: AbortSignal.timeout(3000) });
+    const res = await fetch("/api/presets", { signal: timeoutSignal(3000) });
     if (res.ok) {
       serverPresets = await res.json();
     }
@@ -117,7 +126,7 @@ export async function saveCustomPreset(name) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(preset),
-      signal: AbortSignal.timeout(3000),
+      signal: timeoutSignal(3000),
     });
   } catch {}
 
@@ -140,7 +149,7 @@ export async function deleteCustomPreset(presetId) {
   try {
     await fetch(`/api/presets/${presetId}`, {
       method: "DELETE",
-      signal: AbortSignal.timeout(3000),
+      signal: timeoutSignal(3000),
     });
   } catch {}
 

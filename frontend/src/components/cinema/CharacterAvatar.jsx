@@ -19,7 +19,9 @@ export function CharacterAvatar() {
 
   useFrame((state, dt) => {
     if (!group.current) return;
-    const { position, yaw, moving, running } = character;
+    const char = useCinema.getState().character;
+    if (!char || !char.position) return;
+    const { position, yaw, moving, running } = char;
 
     // Smoothly position and orient avatar
     group.current.position.set(position[0], position[1], position[2]);

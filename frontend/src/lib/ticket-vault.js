@@ -7,10 +7,19 @@ import { movieColorReaction } from "@/lib/movie-color-reaction";
 const TICKETS_KEY = "cinemaplay.ticket_vault.v1";
 const MINTED_SESSION_KEYS = new Set();
 
+function timeoutSignal(ms) {
+  if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+    return AbortSignal.timeout(ms);
+  }
+  const controller = new AbortController();
+  setTimeout(() => controller.abort(), ms);
+  return controller.signal;
+}
+
 export async function fetchTicketStubs() {
   let serverStubs = [];
   try {
-    const res = await fetch("/api/tickets", { signal: AbortSignal.timeout(3000) });
+    const res = await fetch("/api/tickets", { signal: timeoutSignal(3000) });
     if (res.ok) {
       serverStubs = await res.json();
     }
@@ -87,7 +96,7 @@ export async function mintTicketStubIfNeeded(playback, source) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(stub),
-      signal: AbortSignal.timeout(3000),
+      signal: timeoutSignal(3000),
     });
   } catch {}
 
@@ -108,7 +117,7 @@ export async function deleteTicketStub(ticketId) {
   try {
     await fetch(`/api/tickets/${ticketId}`, {
       method: "DELETE",
-      signal: AbortSignal.timeout(3000),
+      signal: timeoutSignal(3000),
     });
   } catch {}
 

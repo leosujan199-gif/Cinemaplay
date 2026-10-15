@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { useCinema } from "@/store/cinema-store";
 
 function part(geo, [x, y, z], rx = 0) {
   const m = new THREE.Matrix4().makeRotationX(rx);

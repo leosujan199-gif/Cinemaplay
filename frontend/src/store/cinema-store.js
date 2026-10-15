@@ -152,28 +152,33 @@ export function isLightingLit(s) {
 export const setCinema = (p) => useCinema.setState(typeof p === "function" ? p(useCinema.getState()) : p);
 export const patch = (key, p) => useCinema.setState((s) => ({ [key]: { ...s[key], ...p } }));
 
+let persistTimeout = null;
 useCinema.subscribe((s) => {
-  try {
-    const { cues, ...fx } = s.effects;
-    localStorage.setItem(KEY, JSON.stringify({
-      theatreId: s.theatreId,
-      seatByTheatre: s.seatByTheatre,
-      seatPriority: s.seatPriority,
-      settings: s.settings,
-      screenConfig: s.screenConfig,
-      cameraConfig: s.cameraConfig,
-      lightingConfig: s.lightingConfig,
-      immersion: s.immersion,
-      walkMode: s.walkMode,
-      audio: s.audio,
-      effects: fx,
-      houseLevel: s.houseLevel,
-      autoDim: s.autoDim,
-      lightsOn: s.lightsOn,
-      lightsOff: s.lightsOff,
-      accent: s.accent,
-    }));
-  } catch { /* storage full or disabled */ }
+  if (persistTimeout) clearTimeout(persistTimeout);
+  persistTimeout = setTimeout(() => {
+    try {
+      const { cues, ...fx } = s.effects;
+      localStorage.setItem(KEY, JSON.stringify({
+        theatreId: s.theatreId,
+        seatByTheatre: s.seatByTheatre,
+        seatPriority: s.seatPriority,
+        settings: s.settings,
+        screenConfig: s.screenConfig,
+        cameraConfig: s.cameraConfig,
+        lightingConfig: s.lightingConfig,
+        immersion: s.immersion,
+        walkMode: s.walkMode,
+        audio: s.audio,
+        effects: fx,
+        houseLevel: s.houseLevel,
+        autoDim: s.autoDim,
+        lightsOn: s.lightsOn,
+        lightsOff: s.lightsOff,
+        accent: s.accent,
+      }));
+    } catch { /* storage full or disabled */ }
+  }, 350);
+
   if (typeof document !== "undefined") {
     const isLit = isLightingLit(s);
     document.body.classList.toggle("theater-lights-off", !isLit);
