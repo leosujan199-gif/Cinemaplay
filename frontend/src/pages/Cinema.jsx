@@ -14,7 +14,6 @@ import { SeatPanel } from "@/components/panels/SeatPanel";
 import { EffectsPanel, HelpPanel } from "@/components/panels/EffectsPanel";
 import { TicketVaultModal } from "@/components/panels/TicketVaultModal";
 import { InteractiveSeatPromptHUD } from "@/components/cinema/InteractiveSeatPrompt";
-import { Logo } from "@/components/ui-app/Logo";
 import { useCinema, setCinema, useTheatre, useSelectedSeat, toggleWalkMode, standUp } from "@/store/cinema-store";
 import { watchFullscreen } from "@/lib/fullscreen";
 import { THEATRES } from "@/lib/theatre-config";
@@ -36,7 +35,6 @@ function TopBar({ onOpenVault }) {
         <button data-testid="cinema-back-btn" aria-label="Back to lobby" onClick={() => navigate("/")} className="ctrl-btn glass">
           <ArrowLeft className="h-4 w-4" />
         </button>
-        <Logo className="hidden sm:inline-flex" />
       </div>
 
       <div className="pointer-events-auto flex items-center gap-2">

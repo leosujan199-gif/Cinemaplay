@@ -5,7 +5,6 @@ import { useCinema } from "@/store/cinema-store";
 import { getVideo } from "@/lib/video-element";
 import { makeScreenGeometry, fitAspect } from "@/lib/screen-geometry";
 import { idleScreenTexture } from "@/lib/textures";
-import { BRAND } from "@/lib/brand";
 import { EmbedSurface } from "./EmbedSurface";
 import { movieColorReaction } from "@/lib/movie-color-reaction";
 
@@ -82,7 +81,7 @@ export function ProjectionScreen({ theatre, shadows, shadowMap }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hasVideo, vw, vh, source?.key]);
 
-  const idle = useMemo(() => idleScreenTexture(BRAND.name, "Load a film to begin the screening"), []);
+  const idle = useMemo(() => idleScreenTexture(), []);
 
   // Determine aspect ratio with masking preset support
   const aspect = useMemo(() => {

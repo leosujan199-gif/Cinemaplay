@@ -48,7 +48,7 @@ export function fabricTexture(base, repeat = [6, 3]) {
   return t;
 }
 
-export function idleScreenTexture(title, subtitle) {
+export function idleScreenTexture(title = "", subtitle = "") {
   const c = document.createElement("canvas");
   c.width = 1024;
   c.height = 512;
@@ -58,13 +58,18 @@ export function idleScreenTexture(title, subtitle) {
   grd.addColorStop(1, "#0c0c0d");
   g.fillStyle = grd;
   g.fillRect(0, 0, 1024, 512);
-  g.fillStyle = "#e9e6e1";
-  g.textAlign = "center";
-  g.font = "600 92px 'Barlow Condensed', sans-serif";
-  g.fillText(title, 512, 250);
-  g.fillStyle = "#8a8580";
-  g.font = "400 30px 'Barlow', sans-serif";
-  g.fillText(subtitle, 512, 310);
+  if (title) {
+    g.fillStyle = "#e9e6e1";
+    g.textAlign = "center";
+    g.font = "600 92px 'Barlow Condensed', sans-serif";
+    g.fillText(title, 512, 250);
+  }
+  if (subtitle) {
+    g.fillStyle = "#8a8580";
+    g.textAlign = "center";
+    g.font = "400 30px 'Barlow', sans-serif";
+    g.fillText(subtitle, 512, 310);
+  }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
